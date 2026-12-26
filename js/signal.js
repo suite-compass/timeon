@@ -3,7 +3,10 @@
    Pourquoi un choix, et pas une alarme : une alarme sonore est une agression
    sensorielle pour une partie des personnes à qui cette application
    s'adresse. Le silence est une option à part entière, pas un repli — le
-   disque vide dit déjà que c'est fini. */
+   disque vide dit déjà que c'est fini.
+
+   Le son doux est le réglage de départ. Le haut-parleur de l'en-tête le coupe
+   d'un geste, même pendant le minuteur. */
 (function (global) {
   'use strict';
 

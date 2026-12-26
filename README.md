@@ -18,7 +18,7 @@ Les journées types peuvent remplacer la préparation ou se combiner. Deux exemp
 
 Pendant la journée, **Options** permet de remplacer une activité, d’insérer une pause de cinq minutes, de passer une étape ou de revenir à la préparation. Les réglages proposent une activité, deux activités ou toutes les étapes restantes. La protection demande un appui de deux secondes. Elle limite les gestes involontaires et ne constitue pas un contrôle d’accès.
 
-Le minuteur peut aussi être lancé seul. Le signal est silencieux par défaut. La vibration et le plein écran dépendent de l’appareil. Le navigateur peut suspendre le décompte en arrière-plan. L’heure de fin permet de recalculer la durée restante au retour tant que la page reste chargée. Un minuteur en cours n’est pas repris après un rechargement.
+Le minuteur peut aussi être lancé seul. Deux notes douces annoncent la fin. Le haut-parleur, en haut, les coupe d’un geste, même pendant le minuteur. Un choix déjà fait est gardé. La vibration et le plein écran dépendent de l’appareil. Le navigateur peut suspendre le décompte en arrière-plan. L’heure de fin permet de recalculer la durée restante au retour tant que la page reste chargée. Un minuteur en cours n’est pas repris après un rechargement.
 
 ## Conservation et confidentialité
 

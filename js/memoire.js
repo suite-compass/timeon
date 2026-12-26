@@ -19,7 +19,9 @@ const models = [
   {name:'Après-midi',items:copy([4,2,5].map(i=>library[i]))}
 ];
 let steps=[], cursor=0, previous=null, screen='edit', mode=2, protectedMode=false;
-let color='#7663ce', digits=true, sound='silence', caps=false;
+// Un son doux à la fin, dès le départ, à la demande de Julien (26 décembre 2026).
+// C'était le silence jusque-là : un choix déjà enregistré l'emporte.
+let color='#7663ce', digits=true, sound='son', caps=false;
 let theme=''; // Vide tant que personne n'a choisi : on suit l'appareil.
 function remember(){
   previous={steps:copy(steps),cursor};

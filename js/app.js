@@ -32,6 +32,19 @@ $('theme').onclick=()=>{
   setTheme(theme==='dark');
   persist();
 };
+// Le haut-parleur coupe le son de fin sans toucher à la vibration.
+const speaker=Reperes.son({coupe:()=>!['son','lesdeux'].includes(sound),changer:off=>{
+  sound=off?(sound==='lesdeux'?'vibration':'silence'):(sound==='vibration'?'lesdeux':'son');
+  if(!off)Signal.preparer(true);
+  persist();
+}});
+// Le même bouton que dans les autres applications.
+function settingsButton(){
+  const b=el('button','repere-bouton');
+  b.type='button';b.title=b.ariaLabel='Réglages';b.onclick=settings;
+  b.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 7.5h8.2M16.8 7.5h3.8M3.4 16.5h3.8M12.4 16.5h8.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="14.2" cy="7.5" r="2.6" fill="currentColor"/><circle cx="9.8" cy="16.5" r="2.6" fill="currentColor"/></svg>';
+  return b;
+}
 for(const id of ['day','quick'])Commandes.mark($(id),$(id).textContent);
 function btn(label,fn,cls='',symbol){
   const b=el('button',cls,label);
@@ -72,7 +85,7 @@ function view(id,...nodes){
   document.body.classList.toggle('reading',reading);
   $('day').setAttribute('aria-pressed',String(id==='edit'));
   $('quick').setAttribute('aria-pressed',String(id==='quick'));
-  $('tools').replaceChildren(btn('Réglages',settings,'flat'));
+  $('tools').replaceChildren(settingsButton());
   if(reading){
     const controls=btn(protectedMode?'Accompagnant':'Options',()=>unlock(options),'flat');
     $('tools').replaceChildren(controls);

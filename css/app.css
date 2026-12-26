@@ -255,3 +255,17 @@ details>fieldset.choice{display:block}
  .end-day>.picture{display:none}
  .end-day .primary{min-height:52px;padding-block:8px}
 }
+
+/* Pendant le minuteur et la journée, seul le haut-parleur reste en haut : on
+   doit pouvoir couper le son avant la fin. */
+body.reading .suite-nav { display: flex; }
+body.reading .suite-nav > :not(#btn-son) { display: none; }
+
+/* Le haut-parleur a pris une place : la boussole garde son dessin, et le logo
+   suffit sur les écrans les plus étroits. */
+.suite-nav { gap: 6px; }
+@media (max-width: 860px) {
+  .suite-bar .suite-nav .lien-compass span { display: none; }
+  .suite-bar .suite-nav .lien-compass { padding: 0; }
+}
+@media (max-width: 380px) { .suite-bar .suite-name span { display: none; } .suite-nav { gap: 3px; } }

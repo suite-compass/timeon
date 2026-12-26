@@ -32,7 +32,7 @@ function settings(){
     toggle('Texte en capitales',caps,v=>{caps=v;document.body.classList.toggle('caps',v)}),
     toggle('Temps en chiffres',digits,v=>digits=v),
     selectField('Disque',[['#7663ce','Violet'],['#287cab','Bleu'],['#228170','Vert'],['#bf6520','Orange']],color,v=>{color=v;document.body.style.setProperty('--disc',v)}),
-    selectField('Signal de fin',[['silence','Silence'],['son','Son doux'],...(Signal.vibrationPossible()?[['vibration','Vibration'],['lesdeux','Son et vibration']]:[])],sound,v=>sound=v),
+    selectField('Signal de fin',[['silence','Silence'],['son','Son doux'],...(Signal.vibrationPossible()?[['vibration','Vibration'],['lesdeux','Son et vibration']]:[])],sound,v=>{sound=v;speaker.maj()}),
     btn('Tester le signal',()=>{Signal.preparer(true);Signal.jouer(sound)}));
   const data=el('details');data.append(el('summary','','Mes données'),
     el('small','','Les activités, les journées et les réglages restent dans ce navigateur.'),
