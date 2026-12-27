@@ -263,11 +263,11 @@ details>fieldset.choice{display:block}
 body.reading .suite-nav { display: flex; }
 body.reading .suite-nav > :not(#btn-son) { display: none; }
 
-/* Le haut-parleur a pris une place : la boussole garde son dessin, et le logo
-   suffit sur les écrans les plus étroits. */
+/* Le haut-parleur a pris une place : la boussole garde son dessin. Le nom,
+   lui, reste toujours affiché, comme dans toute la suite. */
 .suite-nav { gap: 6px; }
 @media (max-width: 860px) {
   .suite-bar .suite-nav .lien-compass span { display: none; }
   .suite-bar .suite-nav .lien-compass { padding: 0; }
 }
-@media (max-width: 380px) { .suite-bar .suite-name span { display: none; } .suite-nav { gap: 3px; } }
+@media (max-width: 380px) { .suite-nav { gap: 3px; } }
