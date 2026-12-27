@@ -3,7 +3,9 @@
 // journée préparée et réglages. Tout reste dans ce navigateur (localStorage).
 // Une occurrence est indépendante de sa fiche.
 // Identifiants ARASAAC communs à Com’On et Time’On.
-const defaultPause={name:'Pause',picto:27339,seconds:300};
+// Quelqu'un qui se repose. Avant le 27 décembre 2026, c'était le dessin de la
+// récréation (27339) : un goûter et un toboggan.
+const defaultPause={name:'Pause',picto:24503,seconds:300};
 const library = [
   {name:'Arrivée',picto:6009,seconds:0},
   {name:'Travail',picto:16087,seconds:0},
@@ -53,7 +55,7 @@ let day=today();
 let pending=false; // vrai si la dernière écriture a été refusée
 
 function snapshot(){
-  return JSON.stringify({version:1,library,models,steps,cursor,date:today(),
+  return JSON.stringify({version:2,library,models,steps,cursor,date:today(),
     settings:{theme,mode,protectedMode,color,digits,sound,caps}});
 }
 // Appelée à chaque affichage et à chaque réglage. Si le navigateur refuse,
@@ -105,6 +107,12 @@ function applySettings(s){
   document.body.style.setProperty('--disc',color);
 }
 
+// Les pauses déjà enregistrées prennent le nouveau dessin, une seule fois :
+// la version 2 le retient, et un dessin choisi ensuite est gardé.
+function refreshPause(){
+  for(const a of [library,steps,...models.map(m=>m.items)].flat())
+    if(a.name===defaultPause.name&&a.picto===27339)a.picto=defaultPause.picto;
+}
 // Reprend une fois les préparations d'avant le 21 décembre 2026, rangées
 // autrement. Les anciennes clés restent en place, car elles peuvent contenir
 // des photos que cette version n'affiche pas. « Tout effacer » les retire.
@@ -122,6 +130,7 @@ function importOld(){
   const convert=items=>array(items).map(e=>known.get(e?.ref)||{name:e?.secours?.mot});
   steps=cleanList(convert(list('journee')?.etapes));
   models.push(...cleanModels(array(list('modeles')).map(m=>({name:m?.nom,items:convert(m?.etapes)}))));
+  refreshPause();
   applySettings({
     theme:{clair:'light',sombre:'dark'}[raw('theme')],
     color:{bleu:'#287cab',vert:'#228170',orange:'#bf6520'}[raw('teinte')],
@@ -139,6 +148,7 @@ function load(){
     if(activities.length>=baseCount)library.splice(0,library.length,...activities);
     if(Array.isArray(d.models))models.splice(0,models.length,...cleanModels(d.models));
     steps=cleanList(d.steps);
+    if(!(d.version>1))refreshPause();
     // La journée préparée reste, son avancement repart de zéro chaque jour.
     if(d.date===today()&&Number.isInteger(d.cursor))cursor=Math.min(Math.max(d.cursor,0),steps.length);
     applySettings(d.settings||{});
