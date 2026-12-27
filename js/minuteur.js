@@ -51,10 +51,13 @@ function renderClock(){
   const disc=box('disc');disc.id='disc';
   const text=el('strong','digits');text.id='time';text.role='timer';text.hidden=!digits;
   const controls=box('actions');
-  if(!protectedMode)controls.append(btn(paused===null?'Pause':'Reprendre',pauseClock,'primary'),btn('Arrêter',exitClock));
-  else if(paused!==null)controls.append(btn('Reprendre',pauseClock,'primary'));
+  // La pause se décide dans Options : sous le disque, elle inviterait à arrêter le temps.
+  if(paused!==null)controls.append(btn('Reprendre',pauseClock,'primary'));
+  if(!protectedMode)controls.append(btn('Arrêter',exitClock));
   disc.append(picture(a));
   const stage=box('center timer',heading(a.name),disc,text,controls);
+  // Un disque figé ressemble à un disque lent : on le dit en toutes lettres.
+  if(paused!==null)text.before(el('span','tag','En pause'));
   if(day&&steps[cursor+1])stage.append(box('line next','Après',picture(steps[cursor+1]),steps[cursor+1].name));
   view('clock',stage);window.scrollTo(0,0);tick();
 }

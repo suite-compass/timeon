@@ -169,6 +169,8 @@ details>.line>button{flex:none;white-space:nowrap}
  .plan{position:static;max-height:none}
  .timer{display:grid;grid-template-columns:1fr 1fr;min-height:0}
  .timer .disc{grid-column:1;grid-row:1/5;width: min(57dvh,38vw);justify-self:center}
+ .timer:has(>.tag) .disc{grid-row:1/6}
+ .timer>.tag{justify-self:center}
  .timer .line{justify-content:center}
  .stage .picture,.stage:only-child .picture{width:20vh}
  .stage{gap:6px;padding:6px}
